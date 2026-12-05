@@ -1,0 +1,24 @@
+modules:
+  - base
+  - analytics
+  - reorder
+  - finance
+  - assistant
+  - portal
+  - documents
+
+sync:
+  interval_minutes: 60
+  hours: [8, 20]
+  weekdays: [1, 2, 3, 4, 5, 6]
+
+reconcile:
+  hour: 6
+  window_days: 60
+  deep_weekday: 7
+  deep_days: 750
+
+dashboard:
+  organizations:
+    - GLOSSPAK
+  stale_hours: 26

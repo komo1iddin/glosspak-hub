@@ -1,0 +1,191 @@
+products:
+  entity: Catalog_Номенклатура
+  key_field: Ref_Key
+  code_field: Code
+  name_field: Description
+  unit_field: null
+  group_field: КатегорияНоменклатуры_Key
+  group_entity: Catalog_КатегорииНоменклатуры
+  group_filter: null
+  category_split: {}
+
+  filter: "IsFolder eq false and DeletionMark eq false"
+
+consumption:
+  register: AccumulationRegister_Продажи
+  virtual_table: Turnovers
+  product_field: Номенклатура_Key
+  qty_field: КоличествоTurnover
+  amount_field: СуммаTurnover
+  cost_field: СебестоимостьTurnover
+  extra_params: "Dimensions='Номенклатура,Организация'"
+  org_field: Организация_Key
+
+organizations:
+  keys: []
+
+sales_facts:
+  register: AccumulationRegister_Продажи
+  virtual_table: Turnovers
+  extra_params: "Dimensions='Номенклатура,Контрагент,Ответственный,Подразделение,Организация'"
+  dimensions:
+    product: Номенклатура_Key
+    customer: Контрагент_Key
+    employee: Ответственный_Key
+    department: Подразделение_Key
+    organization: Организация_Key
+  qty_field: КоличествоTurnover
+  amount_field: СуммаTurnover
+  cost_field: СебестоимостьTurnover
+
+daily_sales:
+  register: AccumulationRegister_Продажи
+  extra_params: "Dimensions='Организация,Номенклатура'"
+  org_field: Организация_Key
+  product_field: Номенклатура_Key
+  amount_field: СуммаTurnover
+  cost_field: СебестоимостьTurnover
+
+catalogs:
+  customers:
+    entity: Catalog_Контрагенты
+    key_field: Ref_Key
+    code_field: Code
+    name_field: Description
+    group_field: Parent_Key
+    manager_field: Ответственный_Key
+    filter: "IsFolder eq false"
+    group_filter: "IsFolder eq true"
+  employees:
+    entity: Catalog_Сотрудники
+    key_field: Ref_Key
+    name_field: Description
+  departments:
+    entity: Catalog_СтруктурныеЕдиницы
+    key_field: Ref_Key
+    name_field: Description
+  organizations:
+    entity: Catalog_Организации
+    key_field: Ref_Key
+    name_field: Description
+
+finance:
+  cash:
+    register: AccumulationRegister_ДенежныеСредства
+    extra_params: "Dimensions='Организация,ТипДенежныхСредств,БанковскийСчетКасса,Валюта'"
+    org_field: Организация_Key
+    kind_field: ТипДенежныхСредств
+    cash_kind: Наличные
+    account_field: БанковскийСчетКасса
+    currency_field: Валюта_Key
+    amount_field: СуммаBalance
+    amount_cur_field: СуммаВалBalance
+    account_catalogs: [Catalog_Кассы, Catalog_БанковскиеСчета]
+    currency_catalog: Catalog_Валюты
+  receivables:
+    register: AccumulationRegister_РасчетыСПокупателями
+    extra_params: "Dimensions='Организация,Контрагент,ТипРасчетов'"
+    org_field: Организация_Key
+    customer_field: Контрагент_Key
+    type_field: ТипРасчетов
+    debt_type: Долг
+    balance_field: СуммаClosingBalance
+    receipt_field: СуммаReceipt
+  payables:
+    register: AccumulationRegister_РасчетыСПоставщиками
+    extra_params: "Dimensions='Организация,Контрагент,ТипРасчетов'"
+    org_field: Организация_Key
+    customer_field: Контрагент_Key
+    type_field: ТипРасчетов
+    debt_type: Долг
+    balance_field: СуммаClosingBalance
+    receipt_field: СуммаReceipt
+  cashflow:
+    register: AccumulationRegister_ДвиженияДенежныхСредств
+    extra_params: "Dimensions='Организация,Статья,ХозяйственнаяОперация'"
+    org_field: Организация_Key
+    item_field: Статья_Key
+    operation_field: ХозяйственнаяОперация_Key
+    inflow_field: СуммаПриходTurnover
+    outflow_field: СуммаРасходTurnover
+    item_catalog: Catalog_СтатьиДвиженияДенежныхСредств
+    operation_catalog: Catalog_ХозяйственныеОперации
+    internal_operations:
+      - Перемещение денег
+      - Перевод на другой счет
+      - Получение наличных в банке
+      - Взнос наличными в банк
+  purchases:
+    register: AccumulationRegister_Закупки
+    extra_params: "Dimensions='Организация,Номенклатура'"
+    org_field: Организация_Key
+    product_field: Номенклатура_Key
+    qty_field: КоличествоTurnover
+    amount_field: СуммаTurnover
+  pnl:
+    register: AccumulationRegister_ДоходыИРасходы
+    extra_params: "Dimensions='Организация,СчетУчета'"
+    org_field: Организация_Key
+    account_field: СчетУчета_Key
+    income_field: СуммаДоходовTurnover
+    expense_field: СуммаРасходовTurnover
+    accounts:
+      entity: ChartOfAccounts_Управленческий
+      type_field: ТипСчета
+    kinds:
+      revenue: [Доходы]
+      cost: [СебестоимостьПродаж]
+      expense: [Расходы, КосвенныеЗатраты, ПроцентыПоКредитам]
+      other_income: [ПрочиеДоходы]
+      other_expense: [ПрочиеРасходы, НалогНаПрибыль]
+
+stock:
+  register: AccumulationRegister_Запасы
+  virtual_table: Balance
+  product_field: Номенклатура_Key
+  qty_field: КоличествоBalance
+  cost_field: СуммаBalance
+  extra_params: "Dimensions='Номенклатура,Организация'"
+  org_field: Организация_Key
+  warehouse_field: СтруктурнаяЕдиница
+  warehouse_keys: []
+
+documents:
+  fields:
+    number: Number
+    date: Date
+    posted: Posted
+    deleted: DeletionMark
+    version: DataVersion
+    operation: ВидОперации
+    partner: Контрагент_Key
+    org: Организация_Key
+    employee: Ответственный_Key
+    amount: СуммаДокумента
+    currency: ВалютаДокумента_Key
+    rate: Курс
+    multiplicity: Кратность
+  base_currency: { catalog: Catalog_Валюты, code: "860" }
+  breakdown_fields:
+    amount: СуммаРасчетов
+    rate: Курс
+    multiplicity: Кратность
+    contract: Договор_Key
+    contract_catalog: Catalog_ДоговорыКонтрагентов
+    contract_currency: ВалютаРасчетов_Key
+  line_fields:
+    product: Номенклатура_Key
+    qty: Количество
+    amount: Всего
+  kinds:
+    sale:
+      - { entity: Document_РасходнаяНакладная, operation: ПродажаПокупателю, lines: Запасы }
+    customer_return:
+      - { entity: Document_ПриходнаяНакладная, operation: ВозвратОтПокупателя, lines: Запасы }
+    purchase:
+      - { entity: Document_ПриходнаяНакладная, operation: ПоступлениеОтПоставщика, lines: Запасы }
+    supplier_return:
+      - { entity: Document_РасходнаяНакладная, operation: ВозвратПоставщику, lines: Запасы }
+    customer_payment:
+      - { entity: Document_ПоступлениеВКассу, operation: ОтПокупателя, breakdown: РасшифровкаПлатежа, currency_field: ВалютаДенежныхСредств_Key, employee_field: null }
+      - { entity: Document_ПоступлениеНаСчет, operation: ОтПокупателя, breakdown: РасшифровкаПлатежа, currency_field: ВалютаДенежныхСредств_Key, employee_field: null }

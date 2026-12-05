@@ -1,0 +1,36 @@
+agents:
+  koala_import:
+    enabled: false
+    every_days: 7
+    time: "09:00"
+    brief: false
+    model: claude-haiku-5-5
+    effort: medium
+    telegram: true
+
+  finance_advisor:
+    enabled: false
+    weekdays: [1]
+    time: "09:00"
+    brief: false
+    model: claude-haiku-5-5
+    effort: medium
+    telegram: false
+
+  home_brief:
+    enabled: false
+    every_days: 1
+    time: "07:00"
+    brief: false
+    model: claude-haiku-5-5
+    effort: medium
+    telegram: false
+
+  data_quality:
+    enabled: false
+    every_days: 1
+    time: "07:30"
+    brief: false
+    model: claude-haiku-5-5
+    effort: medium
+    telegram: false

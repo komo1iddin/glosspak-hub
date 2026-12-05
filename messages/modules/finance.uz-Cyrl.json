@@ -1,0 +1,90 @@
+{
+  "age": {
+    "range": "{from}–{to} кун",
+    "over": "{from} кундан кўп"
+  },
+  "kind": {
+    "revenue": "Сотув",
+    "cost": "Таннарх",
+    "expense": "Харажатлар",
+    "other_income": "Бошқа даромад",
+    "other_expense": "Бошқа харажатлар"
+  },
+  "step": {
+    "sotuv": "Сотув",
+    "tannarx": "Таннарх",
+    "yalpi": "Ялпи фойда",
+    "rasxod": "Харажатлар",
+    "boshqa": "Бошқа (соф)",
+    "sof": "Соф фойда"
+  },
+  "cashKind": {
+    "naqd": "Нақд",
+    "bank": "Банк"
+  },
+  "name": {
+    "unknown": "Номаълум",
+    "unnamed": "Номсиз",
+    "noItem": "Моддасиз",
+    "noCategory": "Гуруҳсиз"
+  },
+  "alert": {
+    "overdue_receivables": "{days} кундан эски қарзи бор мижозлар"
+  },
+  "error": {
+    "forbidden": "Молия бўлимига рухсат йўқ"
+  },
+  "excel": {
+    "sheet": {
+      "rows": "Мижозлар қарзи",
+      "suppliers": "Етказиб берувчиларга қарз",
+      "cash": "Пул қолдиғи",
+      "items": "Даромад ва харажатлар",
+      "flow": "Пул оқими",
+      "purchases": "Харидлар",
+      "advances": "Мижозлар аванси",
+      "prepaid": "Етказиб берувчиларга аванс"
+    },
+    "col": {
+      "customer": "Мижоз",
+      "supplier": "Етказиб берувчи",
+      "group": "Гуруҳ",
+      "debt": "Қарз",
+      "overdue": "Муддати ўтган",
+      "advance": "Аванс",
+      "prepaid": "Олдиндан тўланган",
+      "org": "Ташкилот",
+      "account": "Касса / ҳисоб рақами",
+      "kind": "Тур",
+      "currency": "Валюта",
+      "amountCur": "Валютада",
+      "amountUzs": "Сўмда",
+      "item": "Модда",
+      "amount": "Сумма",
+      "prev": "Олдинги давр",
+      "change": "Ўзгариш",
+      "shareOfSales": "Сотувга нисбати",
+      "inflow": "Кирим",
+      "outflow": "Чиқим",
+      "net": "Соф оқим",
+      "prevNet": "Олдинги давр (соф)",
+      "category": "Категория",
+      "code": "Код",
+      "name": "Номи",
+      "qty": "Миқдор",
+      "price": "Ўртача нарх",
+      "prevPrice": "Олдинги давр нархи",
+      "priceChange": "Нарх ўзгариши",
+      "priceEffect": "Нарх таъсири"
+    }
+  },
+  "digest": {
+    "cash": "Пул: {sum}",
+    "debt": "Бизга қарз: {sum}",
+    "debtOverdue": "Бизга қарз: {sum}, шундан муддати ўтган {overdue} ({count} та мижоз)",
+    "payable": "Биз қарзмиз: {sum}",
+    "event": {
+      "overdue": "{name}: муддати ўтган қарз {sum} ({days} кундан эски)"
+    }
+  }
+}

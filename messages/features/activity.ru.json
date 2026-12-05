@@ -1,0 +1,37 @@
+{
+  "tab": "Активность",
+  "title": "Активность",
+  "desc": "Последние {count} мес., новые сверху. Собрано из месячных данных 1С.",
+  "sales": "Продажи: {amount}",
+  "vsPrev": "к прошлому месяцу {change}",
+  "noPrev": "сравнение недоступно",
+  "parties": {
+    "customer": "Товаров: {count}",
+    "product": "Клиентов: {count}",
+    "employee": "Клиентов: {count}"
+  },
+  "new": {
+    "customer": "Новых товаров: {count}",
+    "product": "Новых клиентов: {count}",
+    "employee": "Новых клиентов: {count}"
+  },
+  "lost": {
+    "customer": "Больше не берёт: {count, plural, one {# товар} few {# товара} other {# товаров}}",
+    "product": "Перестали брать: {count, plural, one {# клиент} few {# клиента} other {# клиентов}}",
+    "employee": "Не вернулись: {count, plural, one {# клиент} few {# клиента} other {# клиентов}}"
+  },
+  "newBadge": "Впервые",
+  "lostBadge": "Дальше не было",
+  "purchase": "Приход: {qty} шт., {amount}",
+  "purchaseBadge": "Закупка",
+  "first": "Первая продажа",
+  "firstBadge": "Начало",
+  "details": "Подробности: {name}",
+  "more": "ещё {count}",
+  "empty": "Продаж нет",
+  "emptyText": "В 1С нет продаж по выбранным организациям.",
+  "error": "Не удалось загрузить активность",
+  "retry": "Повторить",
+  "prevNone": "в прошлом месяце продаж не было",
+  "unitPrice": "в среднем {price} сум за штуку"
+}

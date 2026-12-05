@@ -1,0 +1,52 @@
+model: claude-sonnet-5-5
+models:
+  - claude-sonnet-5-5
+  - claude-opus-5-5
+  - claude-fable-5
+effort: high
+max_steps: 15
+max_rows: 200
+query_timeout_s: 5
+history_messages: 10
+mask_customers: false
+
+files:
+  max_per_message: 4
+  max_mb: 20
+  max_text_rows: 2000
+
+web:
+  max_uses: 5
+
+actions:
+  add_reminder: false
+
+limits:
+  questions_per_user_day: 50
+  monthly_budget_usd: 100
+
+suggested:
+  uz-Cyrl:
+    - "Ўтган ойга нисбатан сотув нега камайди?"
+    - "Қайси доимий мижозларим кетди?"
+    - "Қайси товарлар 60 кундан бери сотилмаяпти?"
+    - "Сотув ошди, лекин фойда камайди. Пул қаерга кетди?"
+    - "Қолдиқ тугагани сабабли қанча сотув йўқотдим?"
+    - "Келгуси 30 кунда кассада пул етадими?"
+    - "Ким фойда келтиряпти?"
+  ru:
+    - "Почему продажи упали по сравнению с прошлым месяцем?"
+    - "Какие постоянные клиенты ушли?"
+    - "Какие товары не продаются уже 60 дней?"
+    - "Продажи выросли, а прибыль упала. Куда ушли деньги?"
+    - "Сколько продаж я потерял из-за того, что закончился остаток?"
+    - "Хватит ли денег в кассе на ближайшие 30 дней?"
+    - "Кто приносит прибыль?"
+suggested_icons:
+  - activity
+  - search
+  - timer
+  - database
+  - activity
+  - timer
+  - search

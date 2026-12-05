@@ -1,0 +1,5 @@
+{
+  "event": {
+    "portal_order_new": "Новый заказ №{id}: {manager}, клиент {customer}, товаров: {lines}"
+  }
+}

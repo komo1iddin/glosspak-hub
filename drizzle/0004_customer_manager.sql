@@ -1,0 +1,1 @@
+ALTER TABLE `customers` ADD `manager_key` text(36) DEFAULT '' NOT NULL;

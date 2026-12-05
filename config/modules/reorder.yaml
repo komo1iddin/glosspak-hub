@@ -1,0 +1,50 @@
+scope:
+  iran_categories:
+    - KOALA
+  organizations: []
+
+consumption:
+  months: 3
+  include_current_month: false
+  coverage_months: 3
+
+safety:
+  buffer_pct: 0.20
+  buffer_mode: net
+  subtract_in_transit: true
+
+in_transit:
+  stale_days: 30
+
+lead_time_days:
+  production_start_min: 10
+  production_start_max: 15
+  production_ready_max: 30
+  transport_typical: 25
+  transport_fast: 15
+
+timing:
+  days_per_month: 30
+  review_buffer_days: 7
+
+profile:
+  rule: old
+  review_days: 7
+  safety_days: {A: 21, B: 14, C: 7}
+  abc: {a: 0.80, b: 0.95}
+  demand_months: 3
+  growth: {min: 1.0, max: 1.2}
+  one_off_factor: 5
+  seasonal: []
+  truck_kg: null
+  internal_partners: []
+
+rounding:
+  round_up: true
+  use_pack_size: true
+
+supplier_order:
+  title: "ORDER"
+  buyer: "Example LLC, Tashkent, Uzbekistan"
+  supplier: ""
+  currency: USD

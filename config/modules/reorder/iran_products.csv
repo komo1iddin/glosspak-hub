@@ -1,0 +1,7 @@
+code,pack_size,note
+# Erondan keladigan mahsulotlar kodi (1C'dagi Code/Артикул).
+# Koala (Eron) mahsulotlari = shu fayldagi kodlar + reorder.yaml scope.iran_categories kategoriyalari.
+# Ikkalasi ham bo'sh bo'lsa - barcha mahsulot hisoblanadi.
+# pack_size - buyurtma shu songa karrali qilinadi (bo'sh = 1).
+# Misol:
+# 00-00001234,500,Koala 55x70

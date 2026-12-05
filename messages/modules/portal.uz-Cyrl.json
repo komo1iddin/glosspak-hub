@@ -1,0 +1,5 @@
+{
+  "event": {
+    "portal_order_new": "Янги буюртма №{id}: {manager}, мижоз {customer}, {lines} та товар"
+  }
+}

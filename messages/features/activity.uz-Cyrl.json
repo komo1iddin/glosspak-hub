@@ -1,0 +1,37 @@
+{
+  "tab": "Фаолият",
+  "title": "Фаолият",
+  "desc": "Охирги {count} ой, янгиси тепада. 1C ойлик маълумотидан йиғилган.",
+  "sales": "Сотув: {amount}",
+  "vsPrev": "ўтган ойга {change}",
+  "noPrev": "солиштириб бўлмайди",
+  "parties": {
+    "customer": "{count} та маҳсулот",
+    "product": "{count} та мижоз",
+    "employee": "{count} та мижоз"
+  },
+  "new": {
+    "customer": "{count} та янги маҳсулот",
+    "product": "{count} та янги мижоз",
+    "employee": "{count} та янги мижоз"
+  },
+  "lost": {
+    "customer": "{count} та маҳсулотни олмай қўйди",
+    "product": "{count} та мижоз олмай қўйди",
+    "employee": "{count} та мижоз қайтмади"
+  },
+  "newBadge": "Биринчи марта",
+  "lostBadge": "Кейинги ойларда йўқ",
+  "purchase": "Кирим: {qty} дона, {amount}",
+  "purchaseBadge": "Харид",
+  "first": "Биринчи сотув",
+  "firstBadge": "Бошланиш",
+  "details": "{name} тафсилоти",
+  "more": "яна {count} та",
+  "empty": "Сотув йўқ",
+  "emptyText": "Танланган ташкилотлар бўйича 1C'да сотув топилмади.",
+  "error": "Фаолиятни юклаб бўлмади",
+  "retry": "Қайта уриниш",
+  "prevNone": "ўтган ойда сотув йўқ",
+  "unitPrice": "1 донаси ўртача {price} сўм"
+}

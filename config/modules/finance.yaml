@@ -1,0 +1,44 @@
+receivables:
+  age_days: [30, 60, 90]
+  overdue_days: 30
+  top_n: 10
+
+pnl:
+  months: 24
+  refresh_months: 2
+
+digest: true
+
+alerts:
+  overdue_min: 50000000
+
+outlook:
+  months: 3
+
+expense_groups:
+  staff: []
+  selling: []
+  logistics: []
+  admin: []
+  production: []
+  taxes: []
+  depreciation: []
+
+advisor:
+  runway_days: 45
+  overdue_growth_pct: 10
+  min_amount: 50000000
+  top_n: 3
+  concentration_pct: 20
+  expense_spike_pct: 30
+  margin_drop_pp: 2
+  fx_share_pct: 80
+
+collections:
+  wait_working_days: 3
+  min_overdue: 1000000
+  key_share: 0.5
+  key_customers: []
+  exclude: []
+
+  language: ru

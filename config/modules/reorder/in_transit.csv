@@ -1,0 +1,7 @@
+code,qty,ordered_on,eta,note
+# Allaqachon buyurtma qilingan, lekin hali omborga kelmagan tovar.
+# Afzal yo'l: dashboard -> Koala -> "Yo'ldagi tovar" (Excel shablon, "import" belgisi bilan). Bu fayl ham ishlaydi.
+# Buyurtma hisobida ostatka bilan birga ayriladi (reorder.yaml: subtract_in_transit).
+# Sanalar YYYY-MM-DD.
+# Misol:
+# 00-00001234,2000,2026-10-20,2026-12-10,Fura #14

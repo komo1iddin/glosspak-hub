@@ -1,0 +1,2 @@
+# Supplier catalog: one row per product. price_per: kg | pack | box (empty = kg).
+code,item,barcode,packs_per_box,kg_per_pack,price_usd,price_per
